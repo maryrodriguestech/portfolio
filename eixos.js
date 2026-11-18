@@ -1,78 +1,230 @@
+document.addEventListener("DOMContentLoaded", function () {
 
+    document.body.classList.add("pagina-eixo");
 
+    const secao = document.querySelector("section");
+    const titulo = secao ? secao.querySelector(".titulo") : null;
 
-const cards =
-document.querySelectorAll(".card");
+    if (!document.querySelector(".eixo-voltar")) {
 
-cards.forEach(card => {
+        const voltar = document.createElement("a");
 
-    card.addEventListener("mousemove", (e) => {
+        voltar.className = "eixo-voltar";
+        voltar.href = "index.html";
+        voltar.textContent = "Voltar ao portfólio";
 
-        const rect =
-        card.getBoundingClientRect();
+        document.body.appendChild(voltar);
+    }
 
-        const x =
-        e.clientX - rect.left;
+    if (titulo && !document.querySelector(".eixo-subtitulo")) {
 
-        const y =
-        e.clientY - rect.top;
+        const subtitulo = document.createElement("p");
 
-        const centerX =
-        rect.width / 2;
+        subtitulo.className = "eixo-subtitulo";
+        subtitulo.textContent = "Atividades e materiais desenvolvidos neste eixo.";
 
-        const centerY =
-        rect.height / 2;
+        titulo.insertAdjacentElement("afterend", subtitulo);
+    }
 
-        const rotateX =
-        ((y - centerY) / 18);
+    const imagens = Array.from(
+        document.querySelectorAll(".mini-card img")
+    );
 
-        const rotateY =
-        ((centerX - x) / 18);
+    imagens.forEach(function (imagem, indice) {
 
-        card.style.transform =
-        `
-        perspective(1000px)
-        rotateX(${rotateX}deg)
-        rotateY(${rotateY}deg)
-        scale(1.04)
-        `;
+        imagem.loading = "lazy";
+        imagem.decoding = "async";
+
+        if (!imagem.alt) {
+
+            imagem.alt = "Atividade " + (indice + 1);
+        }
+
+        imagem.style.animationDelay = (indice * 0.05) + "s";
     });
 
-    card.addEventListener("mouseleave", () => {
+    if (imagens.length > 0) {
 
-        card.style.transform =
-        `
-        perspective(1000px)
-        rotateX(0)
-        rotateY(0)
-        scale(1)
-        `;
-    });
+        criarLightbox(imagens);
+    }
 
+    configurarCards();
+    configurarEstrelas();
 });
 
 
 
-document.addEventListener("mousemove",
-function(e){
+function criarLightbox(imagens) {
 
-    let estrela =
-    document.createElement("div");
+    const lightbox = document.createElement("div");
 
-    estrela.classList.add("estrela");
+    lightbox.className = "lightbox";
+    lightbox.setAttribute("role", "dialog");
+    lightbox.setAttribute("aria-modal", "true");
+    lightbox.setAttribute("aria-label", "Visualização da atividade");
 
-    estrela.style.left =
-    e.pageX + "px";
+    lightbox.innerHTML =
+        '<button type="button" class="lightbox-fechar" aria-label="Fechar">&times;</button>' +
+        '<button type="button" class="lightbox-nav lightbox-anterior" aria-label="Imagem anterior">&#10094;</button>' +
+        '<img class="lightbox-imagem" alt="">' +
+        '<button type="button" class="lightbox-nav lightbox-proxima" aria-label="Próxima imagem">&#10095;</button>';
 
-    estrela.style.top =
-    e.pageY + "px";
+    document.body.appendChild(lightbox);
 
-    document.body.appendChild(estrela);
+    const imagemAmpliada = lightbox.querySelector(".lightbox-imagem");
+    const botaoAnterior = lightbox.querySelector(".lightbox-anterior");
+    const botaoProxima = lightbox.querySelector(".lightbox-proxima");
 
-    setTimeout(() => {
+    let indiceAtual = 0;
 
-        estrela.remove();
+    if (imagens.length < 2) {
 
-    }, 700);
+        botaoAnterior.hidden = true;
+        botaoProxima.hidden = true;
+    }
 
-});
+    function abrir(indice) {
+
+        indiceAtual = indice;
+
+        const origem = imagens[indice];
+
+        imagemAmpliada.src = origem.currentSrc || origem.src;
+        imagemAmpliada.alt = origem.alt || "Atividade ampliada";
+
+        lightbox.classList.add("ativo");
+        document.body.classList.add("lightbox-aberto");
+    }
+
+    function fechar() {
+
+        lightbox.classList.remove("ativo");
+        document.body.classList.remove("lightbox-aberto");
+    }
+
+    function trocar(passo) {
+
+        abrir(
+            (indiceAtual + passo + imagens.length) % imagens.length
+        );
+    }
+
+    imagens.forEach(function (imagem, indice) {
+
+        imagem.setAttribute("tabindex", "0");
+        imagem.setAttribute("role", "button");
+        imagem.setAttribute("aria-label", "Ampliar atividade " + (indice + 1));
+
+        imagem.addEventListener("click", function () {
+
+            abrir(indice);
+        });
+
+        imagem.addEventListener("keydown", function (evento) {
+
+            if (evento.key === "Enter" || evento.key === " ") {
+
+                evento.preventDefault();
+                abrir(indice);
+            }
+        });
+    });
+
+    lightbox.querySelector(".lightbox-fechar")
+        .addEventListener("click", fechar);
+
+    botaoAnterior.addEventListener("click", function () {
+
+        trocar(-1);
+    });
+
+    botaoProxima.addEventListener("click", function () {
+
+        trocar(1);
+    });
+
+    lightbox.addEventListener("click", function (evento) {
+
+        if (evento.target === lightbox) {
+
+            fechar();
+        }
+    });
+
+    document.addEventListener("keydown", function (evento) {
+
+        if (!lightbox.classList.contains("ativo")) return;
+
+        if (evento.key === "Escape") fechar();
+        if (evento.key === "ArrowLeft") trocar(-1);
+        if (evento.key === "ArrowRight") trocar(1);
+    });
+}
+
+
+
+function configurarCards() {
+
+    const cards = document.querySelectorAll(".card");
+
+    cards.forEach(function (card) {
+
+        card.addEventListener("mousemove", function (evento) {
+
+            const rect = card.getBoundingClientRect();
+
+            const x = evento.clientX - rect.left;
+            const y = evento.clientY - rect.top;
+
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+
+            const rotateX = (y - centerY) / 18;
+            const rotateY = (centerX - x) / 18;
+
+            card.style.transform =
+                "perspective(1000px) " +
+                "rotateX(" + rotateX + "deg) " +
+                "rotateY(" + rotateY + "deg) " +
+                "scale(1.04)";
+        });
+
+        card.addEventListener("mouseleave", function () {
+
+            card.style.transform =
+                "perspective(1000px) rotateX(0) rotateY(0) scale(1)";
+        });
+    });
+}
+
+
+
+function configurarEstrelas() {
+
+    if (!window.matchMedia("(hover: hover)").matches) return;
+
+    let ultimaEstrela = 0;
+
+    document.addEventListener("mousemove", function (evento) {
+
+        const agora = Date.now();
+
+        if (agora - ultimaEstrela < 40) return;
+
+        ultimaEstrela = agora;
+
+        const estrela = document.createElement("div");
+
+        estrela.classList.add("estrela");
+
+        estrela.style.left = evento.pageX + "px";
+        estrela.style.top = evento.pageY + "px";
+
+        document.body.appendChild(estrela);
+
+        setTimeout(function () {
+
+            estrela.remove();
+        }, 700);
+    });
+}

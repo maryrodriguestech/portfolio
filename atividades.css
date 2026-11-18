@@ -37,27 +37,6 @@ body {
 
 
 
-body::before {
-
-    content: "";
-
-    position: fixed;
-
-    inset: 0;
-
-    background:
-        radial-gradient(circle at top left,
-            rgba(255, 255, 255, 0.45),
-            transparent 40%),
-
-        radial-gradient(circle at bottom right,
-            rgba(255, 255, 255, 0.25),
-            transparent 40%);
-
-    pointer-events: none;
-
-    z-index: -1;
-}
 
 
 
@@ -89,6 +68,20 @@ body::before {
     margin-bottom: 20px;
 }
 
+.titulo::after {
+
+    content: "";
+
+    display: block;
+
+    width: 24px;
+    height: 24px;
+
+    margin: 12px auto 0;
+
+    background: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Cellipse%20cx='20'%20cy='22'%20rx='11'%20ry='7'%20fill='%23FFF3B0'%20stroke='%235c3b00'%20stroke-width='2'%20transform='rotate(-25%2020%2022)'/%3E%3Cellipse%20cx='44'%20cy='22'%20rx='11'%20ry='7'%20fill='%23FFF3B0'%20stroke='%235c3b00'%20stroke-width='2'%20transform='rotate(25%2044%2022)'/%3E%3Cellipse%20cx='32'%20cy='38'%20rx='16'%20ry='13'%20fill='%23FFC107'%20stroke='%235c3b00'%20stroke-width='2'/%3E%3Cpath%20d='M18%2033c8-2%2020-2%2028%200M17%2040c9-2%2021-2%2030%200M20%2047c7-2%2017-2%2024%200'%20stroke='%235c3b00'%20stroke-width='3'%20stroke-linecap='round'%20fill='none'/%3E%3Ccircle%20cx='32'%20cy='24'%20r='7'%20fill='%235c3b00'/%3E%3Cpath%20d='M28%2018l-3-6M36%2018l3-6'%20stroke='%235c3b00'%20stroke-width='2'%20stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
 
 
 .cards-container {
@@ -109,6 +102,11 @@ body::before {
 
     background:
         rgba(255, 255, 255, 0.12);
+
+    background-image:
+        url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='60'%20height='52'%20viewBox='0%200%2060%2052'%3E%3Cpolygon%20points='30,2%2056,16%2056,36%2030,50%204,36%204,16'%20fill='none'%20stroke='%235c3b00'%20stroke-opacity='0.08'%20stroke-width='2'/%3E%3C/svg%3E");
+
+    background-size: 34px 30px;
 
     backdrop-filter: blur(12px);
 
@@ -173,14 +171,81 @@ body::before {
 
 
 
+.areas-grid {
+
+    display: block;
+
+    width: 100%;
+}
+
+.mini-card {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fill, minmax(230px, 1fr));
+
+    gap: 28px;
+
+    align-items: start;
+}
+
 .mini-card img {
 
+    width: 100%;
+    height: 320px;
 
-    width: 300px;
-    height: 410px;
-    text-align: center;
-    margin-right: 30px;
+    object-fit: contain;
 
+    display: block;
+
+    margin: 0;
+    padding: 12px;
+
+    background:
+        rgba(255, 255, 255, 0.72);
+
+    border:
+        1px solid rgba(255, 255, 255, 0.5);
+
+    border-radius: 22px;
+
+    box-shadow:
+        0 12px 30px rgba(92, 59, 0, 0.12);
+
+    cursor: zoom-in;
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+
+    animation: aparecerImagem 0.6s ease backwards;
+}
+
+.mini-card img:hover {
+
+    transform:
+        translateY(-8px) scale(1.02);
+
+    box-shadow:
+        0 18px 38px rgba(92, 59, 0, 0.22);
+}
+
+@keyframes aparecerImagem {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(25px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+    }
 }
 
 .card:hover img {
@@ -247,7 +312,7 @@ body::before {
         translateY(-5px) scale(1.05);
 
     box-shadow:
-        0 10px 20px rgba(0, 0, 0, 0.2);
+        0 10px 20px     rgba(0, 0, 0, 0.2);
 }
 
 
@@ -280,12 +345,17 @@ body::before {
         height: 200px;
     }
 
+    .mini-card {
+
+        grid-template-columns:
+            repeat(auto-fill, minmax(180px, 1fr));
+
+        gap: 20px;
+    }
+
     .mini-card img {
-        width: 100%;
-        max-width: 420px;
-        height: auto;
-        margin: 0 auto;
-        display: block;
+        height: 250px;
+        padding: 10px;
     }
 }
 
@@ -315,10 +385,14 @@ body::before {
         font-size: 1.6rem;
     }
 
+    .mini-card {
+
+        grid-template-columns: 1fr;
+    }
+
     .mini-card img {
-        width: 100%;
-        max-width: 100%;
-        margin: 10px 0;
+        height: 220px;
+        padding: 8px;
     }
 
     .mini-car img {
@@ -382,4 +456,306 @@ footer {
     padding: 10px;
    
 
+}
+
+
+body.pagina-eixo {
+
+    padding-top: 110px;
+}
+
+.eixo-voltar {
+
+    position: fixed;
+
+    top: 20px;
+    left: 20px;
+
+    z-index: 60;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 12px 20px;
+
+    border-radius: 999px;
+
+    background:
+        rgba(255, 255, 255, 0.8);
+
+    backdrop-filter: blur(10px);
+
+    color: #5c3b00;
+
+    text-decoration: none;
+
+    font-weight: bold;
+
+    font-size: 0.95rem;
+
+    box-shadow:
+        0 8px 20px rgba(92, 59, 0, 0.15);
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.eixo-voltar::before {
+
+    content: "\2190";
+
+    font-size: 1.15rem;
+
+    line-height: 1;
+}
+
+.eixo-voltar:hover {
+
+    background: #ffffff;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 12px 26px rgba(92, 59, 0, 0.22);
+}
+
+.eixo-subtitulo {
+
+    text-align: center;
+
+    font-size: 1.1rem;
+
+    color: #6d4c26;
+
+    margin: -5px 0 40px;
+}
+
+.lightbox {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 1000;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 40px;
+
+    background:
+        rgba(46, 28, 0, 0.82);
+
+    backdrop-filter: blur(8px);
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease;
+}
+
+.lightbox.ativo {
+
+    opacity: 1;
+
+    visibility: visible;
+}
+
+.lightbox-imagem {
+
+    max-width: min(92vw, 1100px);
+
+    max-height: 86vh;
+
+    object-fit: contain;
+
+    background: #ffffff;
+
+    padding: 14px;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.5);
+
+    transform: scale(0.95);
+
+    transition: transform 0.3s ease;
+}
+
+.lightbox.ativo .lightbox-imagem {
+
+    transform: scale(1);
+}
+
+.lightbox-fechar {
+
+    position: absolute;
+
+    top: 24px;
+    right: 24px;
+
+    width: 48px;
+    height: 48px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: #FFD166;
+
+    color: #5c3b00;
+
+    font-size: 1.9rem;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.25);
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease;
+}
+
+.lightbox-fechar:hover {
+
+    background: #ffe39c;
+
+    transform: rotate(90deg);
+}
+
+.lightbox-nav {
+
+    position: absolute;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: 52px;
+    height: 52px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255, 255, 255, 0.85);
+
+    color: #5c3b00;
+
+    font-size: 1.4rem;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.25);
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease;
+}
+
+.lightbox-nav:hover {
+
+    background: #ffffff;
+
+    transform: translateY(-50%) scale(1.08);
+}
+
+.lightbox-anterior {
+
+    left: 24px;
+}
+
+.lightbox-proxima {
+
+    right: 24px;
+}
+
+body.lightbox-aberto {
+
+    overflow: hidden;
+}
+
+@media(max-width:600px) {
+
+    body.pagina-eixo {
+
+        padding-top: 100px;
+    }
+
+    .eixo-voltar {
+
+        top: 14px;
+        left: 14px;
+
+        padding: 10px 16px;
+
+        font-size: 0.88rem;
+    }
+
+    .eixo-subtitulo {
+
+        font-size: 1rem;
+
+        margin-bottom: 30px;
+    }
+
+    .lightbox {
+
+        padding: 20px;
+    }
+
+    .lightbox-imagem {
+
+        padding: 8px;
+
+        border-radius: 14px;
+    }
+
+    .lightbox-fechar {
+
+        top: 10px;
+        right: 10px;
+
+        width: 42px;
+        height: 42px;
+
+        font-size: 1.6rem;
+    }
+
+    .lightbox-nav {
+
+        width: 42px;
+        height: 42px;
+
+        font-size: 1.15rem;
+    }
+
+    .lightbox-anterior {
+
+        left: 8px;
+    }
+
+    .lightbox-proxima {
+
+        right: 8px;
+    }
 }

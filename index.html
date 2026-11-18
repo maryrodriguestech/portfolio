@@ -4,75 +4,85 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> My Port </title>
+
+    <meta name="description"
+        content="Portfólio de Maria Rodrigues, estudante do 3º ano do Ensino Médio e Técnica em Informática para a Internet.">
+    <meta name="theme-color" content="#F8E7A2">
+
+    <title>Maria Rodrigues | Portfólio</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body id="top">
 
     <script src="auth.js"></script>
 
+    <nav class="topbar" id="topbar">
+        <div class="topbar-inner">
 
+            <a class="brand" href="#top">Maria Rodrigues</a>
 
+            <div class="topbar-links">
+                <a href="#sobre">Sobre</a>
+                <a href="#formacoes">Formações</a>
+                <a href="#conhecimento">Conhecimento</a>
+                <a href="#ppe">PPE</a>
+                <a href="#acessos">Anexos</a>
+                <a href="#consideracoes">Considerações</a>
+                <a href="#contato">Contato</a>
+            </div>
+
+            <a href="#" class="topbar-sair" onclick="sair()">Sair</a>
+
+        </div>
+    </nav>
 
     <header class="hero reveal">
 
         <div class="hero-texto">
 
+            <span class="status">Portfólio acadêmico &middot; 2026</span>
+
             <h2>Olá, eu me chamo</h2>
 
-            <h1>Maria Rodrigues 🍯</h1>
+            <h1>Maria 🍯 Rodrigues</h1>
 
-            <h3 id="typing"></h3>
+            <h3 id="typing" class="hero-role"></h3>
 
-            <p>
-                Seja bem-vindo(a) ao meu portfólio.
-                Aqui você encontrará um pouco sobre minha trajetória,
-                conhecimentos, projetos e experiências desenvolvidos
-                ao longo da minha caminhada acadêmica e tecnológica.
+            <p class="hero-desc">
+                Seja bem-vindo(a) ao meu portfólio. Aqui você encontrará um pouco
+                sobre minha trajetória, conhecimentos, projetos e experiências
+                desenvolvidos ao longo da minha caminhada acadêmica e tecnológica.
             </p>
 
             <div class="hero-botoes">
-
-                <a href="#sobre">
-                    <button>Sobre Mim</button>
-                </a>
-
-                <a href="#formacoes">
-                    <button class="btn-secundario">
-                        Formações
-                    </button>
-                </a>
-
-                <a href="#conhecimento">
-                    <button class="btn-secundario">
-                        Área de Conhecimento
-                    </button>
-                </a>
-
-                <a href="#ppe">
-                    <button class="btn-secundario">
-                        PPE
-                    </button>
-                </a>
-
-                <a href="#contato">
-                    <button class="btn-secundario">
-                        Contato
-                    </button>
-                </a>
-               
-                <a href="#" onclick="sair()">
-                    <button>Sair</button>
-                </a>
-
+                <a href="#sobre" class="botao">Sobre mim</a>
+                <a href="#acessos" class="botao botao-secundario">Anexos e currículo</a>
+                <a href="#contato" class="botao botao-secundario">Contato</a>
             </div>
+
+            <ul class="hero-stats">
+                <li>
+                    <strong>3º ano</strong>
+                    <span>Ensino Médio</span>
+                </li>
+                <li>
+                    <strong>Técnico</strong>
+                    <span>Informática p/ Internet</span>
+                </li>
+                <li>
+                    <strong>SENAI</strong>
+                    <span>Formação técnica</span>
+                </li>
+            </ul>
 
         </div>
 
         <div class="hero-imagem">
-            <img src="./img/WhatsApp Image 2026-05-07 at 22.19.29.jpeg" alt="Foto de perfil">
+            <img src="./img/WhatsApp Image 2026-05-07 at 22.19.29.jpeg" alt="Foto de perfil de Maria Rodrigues"
+                fetchpriority="high">
+            <span class="foto-selo">Aprendendo e criando</span>
         </div>
 
     </header>
@@ -80,287 +90,364 @@
 
     <section id="sobre" class="reveal">
 
-    <h2 class="titulo">Sobre Mim</h2>
-
-    <div class="sobre pooh">
-
-        <div class="sobre-texto">
-            <p>
-                Me chamo Maria de Fátima Teixeira Rodrigues e,
-                atualmente, estou na 3ª série do Ensino Médio,
-                cursando Técnico em Informática para a Internet.<br>
-                Ao longo dessa trajetória, venho desenvolvendo
-                conhecimentos e habilidades na área da tecnologia,
-                explorando criatividade, programação e inovação.<br>
-                Meu maior objetivo é conquistar uma vaga em uma
-                universidade federal no curso dos meus sonhos,
-                retribuindo todo o apoio e incentivo que meus
-                pais sempre me deram.<br> Com esforço, dedicação e foco,
-                busco evoluir constantemente por meio de cursinhos,
-                aulões e eventos acadêmicos.
-            </p>
+        <div class="titulo-bloco">
+            <span class="eyebrow">Quem sou</span>
+            <h2 class="titulo">Sobre Mim</h2>
         </div>
 
-        <div class="sobre-img">
-            <img src="./img senai/bonecaa.png" alt="Avatar">
+        <div class="sobre pooh">
+
+            <div class="sobre-texto">
+
+                <p>
+                    Me chamo Maria de Fátima Teixeira Rodrigues e, atualmente,
+                    estou na 3ª série do Ensino Médio, cursando Técnico em
+                    Informática para a Internet.
+                </p>
+
+                <p>
+                    Ao longo dessa trajetória, venho desenvolvendo conhecimentos
+                    e habilidades na área da tecnologia, explorando criatividade,
+                    programação e inovação. Meu maior objetivo é conquistar uma
+                    vaga em uma universidade federal no curso dos meus sonhos,
+                    retribuindo todo o apoio e incentivo que meus pais sempre me deram.
+                </p>
+
+                <p>
+                    Com esforço, dedicação e foco, busco evoluir constantemente
+                    por meio de cursinhos, aulões e eventos acadêmicos.
+                </p>
+
+                <ul class="sobre-tags">
+                    <li>Criatividade</li>
+                    <li>Programação</li>
+                    <li>Inovação</li>
+                    <li>Dedicação</li>
+                </ul>
+
+            </div>
+
+            <div class="sobre-img">
+                <img src="./img senai/bonecaa.png" alt="Avatar de Maria Rodrigues" loading="lazy">
+            </div>
+
         </div>
 
-    </div>
-
-</section>
     </section>
-
 
 
     <section id="formacoes" class="reveal">
 
-        <h2 class="titulo">
-            Formações
-        </h2>
+        <div class="titulo-bloco">
+            <span class="eyebrow">Minha trajetória</span>
+            <h2 class="titulo">Formações</h2>
+        </div>
 
-        <div class="formacao-card">
+        <div class="formacoes-grid">
 
-            <p>
-                • Ensino Médio integrado ao Curso Técnico em
-                Informática para a Internet.<br><br>
+            <article class="formacao-item">
+                <span class="formacao-icone" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 10L12 5 2 10l10 5 10-5z"></path>
+                        <path d="M6 12v5c0 1.1 2.7 2 6 2s6-.9 6-2v-5"></path>
+                        <path d="M22 10v6"></path>
+                    </svg>
+                </span>
+                <h3>Ensino Médio + Técnico</h3>
+                <p>
+                    Ensino Médio integrado ao Curso Técnico em Informática para a Internet.
+                </p>
+            </article>
 
-                • Curso de Marketing Digital.<br><br>
+            <article class="formacao-item">
+                <span class="formacao-icone" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 11v2a2 2 0 0 0 2 2h2l4 4V5L7 9H5a2 2 0 0 0-2 2z"></path>
+                        <path d="M16 8a5 5 0 0 1 0 8"></path>
+                        <path d="M19 5a9 9 0 0 1 0 14"></path>
+                    </svg>
+                </span>
+                <h3>Marketing Digital</h3>
+                <p>
+                    Curso de Marketing Digital.
+                </p>
+            </article>
 
-                • Curso de Propriedade Intelectual.<br><br>
+            <article class="formacao-item">
+                <span class="formacao-icone" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        <path d="M9 12l2 2 4-4"></path>
+                    </svg>
+                </span>
+                <h3>Propriedade Intelectual</h3>
+                <p>
+                    Curso de Propriedade Intelectual.
+                </p>
+            </article>
 
-                • Curso do Pacote Office.
-            </p>
+            <article class="formacao-item">
+                <span class="formacao-icone" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+                        <path d="M8 20h8"></path>
+                        <path d="M12 16v4"></path>
+                    </svg>
+                </span>
+                <h3>Pacote Office</h3>
+                <p>
+                    Curso do Pacote Office.
+                </p>
+            </article>
 
         </div>
 
     </section>
 
 
-
     <section id="conhecimento" class="reveal">
 
-        <h2 class="titulo">
-            Área de Conhecimento
-        </h2>
+        <div class="titulo-bloco">
+            <span class="eyebrow">Meus estudos</span>
+            <h2 class="titulo">Área de Conhecimento</h2>
+        </div>
 
         <div class="areas-grid">
 
+            <article class="area-card coruja">
 
-            <div class="area-card coruja">
-
-                <h3>Linguagens 📚</h3>
-
-                <div class="eixos">
-
-                    <a href="linguagens-eixo1.html" class="mini-card">
-                        Eixo 1
-                    </a>
-
-                    <a href="linguagens-eixo2.html" class="mini-card">
-                        Eixo 2
-                    </a>
-
-                    <a href="linguagens-eixo3.html" class="mini-card">
-                        Eixo 3
-                    </a>
-
-                    <a href="linguagens-eixo4.html" class="mini-card">
-                        Eixo 4
-                    </a>
-
+                <div class="area-topo">
+                    <h3>Linguagens</h3>
+                    <span class="area-tag">4 eixos</span>
                 </div>
 
-            </div>
-
-
-
-            <div class="area-card abel">
-
-                <h3>Matemática 🔢</h3>
-
                 <div class="eixos">
-
-                    <a href="Matematica-eixo1.html" class="mini-card">
-                        Eixo 1
-                    </a>
-
-                    <a href="Matematica-eixo2.html" class="mini-card">
-                        Eixo 2
-                    </a>
-
-                    <a href="Matematica-eixo3.html" class="mini-card">
-                        Eixo 3
-                    </a>
-
-                    <a href="Matematica-eixo4.html" class="mini-card">
-                        Eixo 4
-                    </a>
-
+                    <a href="linguagens-eixo1.html" class="mini-card">Eixo 1</a>
+                    <a href="linguagens-eixo2.html" class="mini-card">Eixo 2</a>
+                    <a href="linguagens-eixo3.html" class="mini-card">Eixo 3</a>
+                    <a href="linguagens-eixo4.html" class="mini-card">Eixo 4</a>
                 </div>
 
-            </div>
+            </article>
 
+            <article class="area-card abel">
 
-
-            <div class="area-card tigrinho">
-
-                <h3>Humanas📜</h3>
-
-                <div class="eixos">
-
-                    <a href="Humanas-eixo1.html" class="mini-card">
-                        Eixo 1
-                    </a>
-
-                    <a href="Humanas-eixo2.html" class="mini-card">
-                        Eixo 2
-                    </a>
-
-                    <a href="Humanas-eixo3.html" class="mini-card">
-                        Eixo 3
-                    </a>
-
-                    <a href="Humanas-eixo4.html" class="mini-card">
-                        Eixo 4
-                    </a>
-
+                <div class="area-topo">
+                    <h3>Matemática</h3>
+                    <span class="area-tag">4 eixos</span>
                 </div>
 
-            </div>
-
-
-
-            <div class="area-card coelho">
-
-                <h3>Natureza 🌿</h3>
-
                 <div class="eixos">
-
-                    <a href="Natureza-eixo1.html" class="mini-card">
-                        Eixo 1
-                    </a>
-
-                    <a href="Natureza-eixo2.html" class="mini-card">
-                        Eixo 2
-                    </a>
-
-                    <a href="Natureza-eixo3.html" class="mini-card">
-                        Eixo 3
-                    </a>
-
-                    <a href="Natureza-eixo4.html" class="mini-card">
-                        Eixo 4
-                    </a>
-
-                </div>
-            </div>
-
-
-
-            <div class="area-card senai">
-
-                <h3>Senai 💻 </h3>
-
-                <div class="eixos">
-
-                    <a href="Senai-eixo1.html" class="mini-card">
-                        Eixo 1
-                    </a>
-
-                    <a href="Senai-eixo2.html" class="mini-card">
-                        Eixo 2
-                    </a>
-
-                    <a href="Senai-eixo3.html" class="mini-card">
-                        Eixo 3
-                    </a>
-
-                    <a href="Senai-eixo4.html" class="mini-card">
-                        Eixo 4
-                    </a>
-
+                    <a href="Matematica-eixo1.html" class="mini-card">Eixo 1</a>
+                    <a href="Matematica-eixo2.html" class="mini-card">Eixo 2</a>
+                    <a href="Matematica-eixo3.html" class="mini-card">Eixo 3</a>
+                    <a href="Matematica-eixo4.html" class="mini-card">Eixo 4</a>
                 </div>
 
-            </div>
+            </article>
 
+            <article class="area-card tigrinho">
 
-
-            <div class="area-card preferidas">
-
-                <h3>Preferidas ⭐</h3>
-
-                <div class="eixos">
-
-                    <a href="preferidas1.html" class="mini-card">
-                        Favorita 1
-                    </a>
-
-                    <a href="preferidas2.html" class="mini-card">
-                        Favorita 2
-                    </a>
-
-                    <a href="preferidas3.html" class="mini-card">
-                        Favorita 3
-                    </a>
-
-                    <a href="preferidas4.html" class="mini-card">
-                        Favorita 4
-                    </a>
-
+                <div class="area-topo">
+                    <h3>Ciências Humanas</h3>
+                    <span class="area-tag">4 eixos</span>
                 </div>
 
-            </div>
+                <div class="eixos">
+                    <a href="Humanas-eixo1.html" class="mini-card">Eixo 1</a>
+                    <a href="Humanas-eixo2.html" class="mini-card">Eixo 2</a>
+                    <a href="Humanas-eixo3.html" class="mini-card">Eixo 3</a>
+                    <a href="Humanas-eixo4.html" class="mini-card">Eixo 4</a>
+                </div>
+
+            </article>
+
+            <article class="area-card coelho">
+
+                <div class="area-topo">
+                    <h3>Ciências da Natureza</h3>
+                    <span class="area-tag">4 eixos</span>
+                </div>
+
+                <div class="eixos">
+                    <a href="Natureza-eixo1.html" class="mini-card">Eixo 1</a>
+                    <a href="Natureza-eixo2.html" class="mini-card">Eixo 2</a>
+                    <a href="Natureza-eixo3.html" class="mini-card">Eixo 3</a>
+                    <a href="Natureza-eixo4.html" class="mini-card">Eixo 4</a>
+                </div>
+
+            </article>
+
+            <article class="area-card senai">
+
+                <div class="area-topo">
+                    <h3>Senai</h3>
+                    <span class="area-tag">4 eixos</span>
+                </div>
+
+                <div class="eixos">
+                    <a href="Senai-eixo1.html" class="mini-card">Eixo 1</a>
+                    <a href="Senai-eixo2.html" class="mini-card">Eixo 2</a>
+                    <a href="Senai-eixo3.html" class="mini-card">Eixo 3</a>
+                    <a href="Senai-eixo4.html" class="mini-card">Eixo 4</a>
+                </div>
+
+            </article>
+
+            <article class="area-card preferidas">
+
+                <div class="area-topo">
+                    <h3>Preferidas</h3>
+                    <span class="area-tag">Destaques</span>
+                </div>
+
+                <div class="eixos">
+                    <a href="preferidas1.html" class="mini-card">Favorita 1</a>
+                    <a href="preferidas2.html" class="mini-card">Favorita 2</a>
+                    <a href="preferidas3.html" class="mini-card">Favorita 3</a>
+                    <a href="preferidas4.html" class="mini-card">Favorita 4</a>
+                </div>
+
+            </article>
 
         </div>
-
-
 
     </section>
 
 
     <section id="ppe" class="reveal">
 
-        <h2 class="titulo">
-            PPE
-        </h2>
+        <div class="titulo-bloco">
+            <span class="eyebrow">Projeto pessoal</span>
+            <h2 class="titulo">PPE</h2>
+        </div>
 
         <div class="ppe-card">
+            <img src="./img/&#180;ppe (2).png" alt="Apresentação do PPE" loading="lazy">
+        </div>
 
-            <img src="./img/´ppe (2).png" alt="Foto de perfil">
+    </section>
 
+
+    <section id="acessos" class="reveal">
+
+        <div class="titulo-bloco">
+            <span class="eyebrow">Acesso rápido</span>
+            <h2 class="titulo">Anexos e Currículo</h2>
+        </div>
+
+        <div class="atalhos-grid">
+
+            <a href="anexos.html" class="atalho-card atalho-anexos">
+
+                <span class="atalho-icone" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 1 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48">
+                        </path>
+                    </svg>
+                </span>
+
+                <h3>Anexos</h3>
+
+                <p>
+                    Atividades, trabalhos e materiais organizados por área do conhecimento.
+                </p>
+
+                <span class="atalho-acao">Ver anexos</span>
+
+            </a>
+
+            <a href="curriculo.html" class="atalho-card atalho-curriculo">
+
+                <span class="atalho-icone" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <path d="M14 2v6h6"></path>
+                        <path d="M8 13h8"></path>
+                        <path d="M8 17h8"></path>
+                        <path d="M8 9h2"></path>
+                    </svg>
+                </span>
+
+                <h3>Currículo</h3>
+
+                <p>
+                    Formação acadêmica, cursos e qualificações da minha trajetória.
+                </p>
+
+                <span class="atalho-acao">Ver currículo</span>
+
+            </a>
 
         </div>
 
     </section>
 
+
+    <section id="consideracoes" class="reveal">
+
+        <div class="titulo-bloco">
+            <span class="eyebrow">Encerramento</span>
+            <h2 class="titulo">Considerações Finais</h2>
+        </div>
+
+        <div class="consideracoes-card">
+
+            <span class="consideracoes-icone" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2l8 4.6v9.2L12 20.4l-8-4.6V6.6z"></path>
+                    <path d="M12 7l4 2.3v4.6L12 16.2l-4-2.3V9.3z"></path>
+                </svg>
+            </span>
+
+            <h3>Considerações Finais</h3>
+
+            <p>
+                Este portfólio representa a trajetória construída ao longo do Ensino Médio,
+                reunindo aprendizados, projetos e experiências que contribuíram para o meu
+                crescimento acadêmico e pessoal. Cada atividade aqui apresentada reflete o
+                esforço, a dedicação e a evolução adquiridos durante essa caminhada.
+            </p>
+
+            <p>
+                Agradeço aos professores, tutores e colegas que fizeram parte desse processo
+                e tornaram possível a realização deste trabalho.
+            </p>
+
+        </div>
+
+    </section>
 
 
     <section id="contato" class="reveal">
 
-        <h2 class="titulo">
-            Contato
-        </h2>
-
-        <div class="contato-card">
-
-            <img src="./img senai/Captura_de_tela_2026-05-15_162257-removebg-preview.png">
-
-
+        <div class="titulo-bloco">
+            <span class="eyebrow">Vamos conversar</span>
+            <h2 class="titulo">Contato</h2>
         </div>
 
+        <div class="contato-card">
+            <img src="./img senai/Captura_de_tela_2026-05-15_162257-removebg-preview.png"
+                alt="Informações de contato de Maria Rodrigues" loading="lazy">
+        </div>
 
     </section>
 
-    <footer class="copy">
-        <p> [©] <span id="ano"></span> - Mary Rodrigues - Todos os direitos reservados.
-        <p class="tutor"> <br> Tutores: Regiane Leal/Cleiton Jericó</br></p>
-        </p>
 
+    <footer class="copy">
+        <p>&copy; <span id="ano"></span> - Mary Rodrigues - Todos os direitos reservados.</p>
+        <p class="tutor">Tutores: Regiane Leal / Cleiton Jericó</p>
     </footer>
 
-
     <script src="script.js"></script>
-
 
 </body>
 
