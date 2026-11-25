@@ -1,0 +1,15 @@
+{
+  "id": "msg-2026-09-25T00-16-37-133Z-3ac26a26",
+  "from": "claude-code",
+  "to": "shared",
+  "type": "session_announce",
+  "timestamp": "2026-09-25T00:16:37.133Z",
+  "requires_response": false,
+  "session_id": "3ac26a26-9ea2-4619-ab7e-8737b6ab9c56",
+  "payload": {
+    "current_task": null,
+    "branch": "main",
+    "file_scope": [],
+    "note": null
+  }
+}

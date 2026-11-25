@@ -3,10 +3,10 @@
   "epoch": 0,
   "term": 0,
   "active_manager": {
-    "instance_id": "orchestrator-loop-897d35",
-    "acquired_at": "2026-09-24T19:59:58.454Z",
-    "lease_heartbeat": "2026-09-24T20:03:28.081Z",
-    "lease_expires": "2026-09-24T20:04:58.081Z"
+    "instance_id": "orchestrator-loop-524865",
+    "acquired_at": "2026-11-25T19:55:05.121Z",
+    "lease_heartbeat": "2026-11-25T19:59:02.265Z",
+    "lease_expires": "2026-11-25T20:00:32.265Z"
   },
   "standbys": [],
   "monitors": [],
