@@ -993,6 +993,69 @@ section {
     line-height: 1.8;
 }
 
+/* ============ REFERÊNCIAS ============ */
+
+.referencias-card {
+    max-width: 900px;
+
+    margin: 0 auto;
+    padding: clamp(30px, 4vw, 52px);
+
+    border-radius: 34px;
+
+    background: #FFE7A3;
+    border: 1px solid rgba(233, 163, 0, 0.2);
+
+    box-shadow: var(--shadow-sm);
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.referencias-card:hover {
+    transform: translateY(-6px);
+
+    box-shadow: var(--shadow-md);
+}
+
+.referencias-lista {
+    display: flex;
+    flex-direction: column;
+
+    gap: 18px;
+
+    list-style: none;
+}
+
+.referencias-lista li {
+    position: relative;
+
+    padding-left: 30px;
+
+    color: var(--ink);
+
+    font-size: clamp(0.96rem, 1.4vw, 1.05rem);
+
+    line-height: 1.8;
+}
+
+.referencias-lista li::before {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+
+    width: 10px;
+    height: 10px;
+
+    border-radius: 50%;
+
+    background: var(--gold-deep);
+    box-shadow: 0 0 0 4px rgba(233, 163, 0, 0.2);
+}
+
 /* ============ PPE E CONTATO ============ */
 
 .ppe-card,
@@ -1495,7 +1558,8 @@ section {
 
     .ppe-card,
     .contato-card,
-    .curriculo-card {
+    .curriculo-card,
+    .referencias-card {
         border-radius: 26px;
     }
 }
