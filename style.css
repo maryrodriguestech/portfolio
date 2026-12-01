@@ -671,6 +671,211 @@ section {
     animation: flutuar 4s ease-in-out infinite;
 }
 
+/* ============ OBJETIVOS E PROJETO DE VIDA ============ */
+
+.objetivos-principal {
+    max-width: 900px;
+
+    margin: 0 auto;
+}
+
+.objetivo-card {
+    position: relative;
+    overflow: hidden;
+
+    padding: clamp(26px, 3.5vw, 40px);
+
+    border-radius: 30px;
+
+    background: rgba(255, 239, 171, 0.6);
+    border: 1px solid rgba(233, 163, 0, 0.2);
+
+    box-shadow: var(--shadow-sm);
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        background 0.35s ease;
+}
+
+.objetivo-card::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(circle at top right,
+            rgba(255, 246, 200, 0.7),
+            transparent 55%);
+
+    pointer-events: none;
+}
+
+.objetivo-card:hover {
+    background: #ffe99f;
+
+    transform: translateY(-8px);
+
+    box-shadow: var(--shadow-md);
+}
+
+.objetivo-icone {
+    position: relative;
+    z-index: 1;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 54px;
+    height: 54px;
+
+    margin-bottom: 18px;
+
+    border-radius: 18px;
+
+    background: rgba(255, 240, 175, 0.9);
+
+    box-shadow: 0 8px 18px rgba(92, 59, 0, 0.12);
+}
+
+.objetivo-icone svg {
+    width: 26px;
+    height: 26px;
+
+    color: var(--ink);
+}
+
+.objetivo-card h3 {
+    position: relative;
+    z-index: 1;
+
+    margin-bottom: 16px;
+
+    font-size: clamp(1.3rem, 2.4vw, 1.6rem);
+
+    color: var(--ink);
+}
+
+.objetivo-lista {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+    list-style: none;
+}
+
+.objetivo-lista li {
+    position: relative;
+
+    padding-left: 28px;
+
+    color: #65481a;
+
+    font-size: 0.96rem;
+    line-height: 1.7;
+}
+
+.objetivo-lista li::before {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+
+    width: 10px;
+    height: 10px;
+
+    border-radius: 50%;
+
+    background: var(--gold-deep);
+    box-shadow: 0 0 0 4px rgba(233, 163, 0, 0.2);
+}
+
+.projeto-titulo {
+    margin: 48px 0 26px;
+
+    text-align: center;
+
+    font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+
+    color: var(--ink);
+}
+
+.projeto-vida-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 22px;
+}
+
+.projeto-card {
+    position: relative;
+    overflow: hidden;
+
+    padding: clamp(24px, 3vw, 34px);
+
+    border-radius: 26px;
+
+    background: rgba(255, 239, 171, 0.6);
+    border: 1px solid rgba(233, 163, 0, 0.2);
+
+    box-shadow: var(--shadow-sm);
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        background 0.35s ease;
+}
+
+.projeto-card::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(circle at top right,
+            rgba(255, 246, 200, 0.7),
+            transparent 55%);
+
+    pointer-events: none;
+}
+
+.projeto-card:hover {
+    background: #ffe99f;
+
+    transform: translateY(-8px);
+
+    box-shadow: var(--shadow-md);
+}
+
+.projeto-card h4 {
+    position: relative;
+    z-index: 1;
+
+    margin-bottom: 10px;
+
+    font-size: clamp(1.1rem, 2vw, 1.3rem);
+
+    color: var(--ink);
+}
+
+.projeto-card p {
+    position: relative;
+    z-index: 1;
+
+    color: #65481a;
+
+    font-size: 0.94rem;
+    line-height: 1.7;
+}
+
 /* ============ FORMAÃ‡Ã•ES ============ */
 
 .formacoes-grid {
@@ -1301,6 +1506,8 @@ section {
 .formacao-item,
 .atalho-card,
 .consideracoes-card,
+.objetivo-card,
+.projeto-card,
 .ppe-card,
 .contato-card,
 .curriculo-card,
@@ -1495,6 +1702,10 @@ section {
     .sobre-texto p {
         text-align: left;
     }
+
+    .projeto-vida-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 @media (max-width: 620px) {
@@ -1559,7 +1770,9 @@ section {
     .ppe-card,
     .contato-card,
     .curriculo-card,
-    .referencias-card {
+    .referencias-card,
+    .objetivo-card,
+    .projeto-card {
         border-radius: 26px;
     }
 }
