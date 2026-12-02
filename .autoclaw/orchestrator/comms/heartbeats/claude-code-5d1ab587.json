@@ -1,0 +1,9 @@
+{
+  "agent_id": "claude-code",
+  "session_id": "5d1ab587-171c-403d-9b49-2416542c31e2",
+  "timestamp": "2026-11-30T18:58:53.938Z",
+  "status": "active",
+  "current_task": null,
+  "branch": "main",
+  "file_scope": []
+}

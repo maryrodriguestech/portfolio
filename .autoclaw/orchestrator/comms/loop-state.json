@@ -1,10 +1,10 @@
 {
-  "tick": 4269,
+  "tick": 4551,
   "startedAt": "2026-06-03T19:51:13.512Z",
-  "lastTickAt": "2026-11-25T19:59:02.453Z",
+  "lastTickAt": "2026-12-02T19:10:34.195Z",
   "totalAgentsSeen": 0,
-  "totalTicks": 4269,
-  "totalErrors": 42,
+  "totalTicks": 4551,
+  "totalErrors": 44,
   "totalDispatches": 0,
   "vendorStats": {}
 }

@@ -1,6 +1,6 @@
 # AutoClaw Agendaboard
 
-_Generated 2026-11-25T19:59:02.443Z by orchestrator-loop_
+_Generated 2026-12-02T19:10:34.191Z by orchestrator-loop_
 _Fleet: 1 live / 1 known_
 
 | Section | Count |

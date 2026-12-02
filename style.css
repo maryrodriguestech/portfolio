@@ -54,6 +54,15 @@ img {
     height: auto;
 }
 
+.objetivo-icone svg,
+.formacao-icone svg,
+.atalho-icone svg,
+.consideracoes-icone svg {
+    display: block;
+
+    flex: 0 0 auto;
+}
+
 h1,
 h2,
 h3 {
